@@ -6,24 +6,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Quiz5{% endblock %}</title>
-    
+
     <!-- Bootstrap CSS -->
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
-    
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS to fix white text in student profile -->
+    <style>
+        /* Override white text color in student profile results */
+        .card-body h5,
+        .card-body p,
+        .card-body .text-muted,
+        .card-body .list-group-item {
+            color: #212529 !important;
+        }
+
+        /* Specifically target result cards */
+        .card .card-body * {
+            color: #212529 !important;
+        }
+
+        /* Ensure badges maintain their background colors but have readable text */
+        .badge {
+            color: #fff !important;
+        }
+
+        .badge.bg-success,
+        .badge.bg-danger,
+        .badge.bg-warning,
+        .badge.bg-primary,
+        .badge.bg-info {
+            color: #fff !important;
+        }
+
+        /* Fix any navbar text inheritance issues */
+        .navbar * {
+            color: inherit;
+        }
+    </style>
 </head>
 <body>
     {% include 'header.html' %}
-    
+
     <main>
         {% block content %}
         {% endblock %}
     </main>
-    
+
     <!-- Bootstrap JS -->
     <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 </body>
